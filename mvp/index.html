@@ -164,6 +164,7 @@ function nowKST(){
 
 function status(s, n){
   if(s.temporaryClosed) return {cls:'closed', label:'문 닫음', note:'임시휴무 안내 · 재개일 문의'};
+  if(s.noSchedule && s.name.includes('보미약')) return {cls:'unknown', label:'예약필수', note:'오래 끓여야 해서 미리 예약해야 해요 · 전화 문의'};
   if(s.noSchedule)      return {cls:'unknown', label:'확인 전', note:'영업시간 확인 전 · 매장 문의'};
   const t = m(n.time);
   if(s.monthlyClosed?.some(c => c.weekday === n.day && Math.ceil(n.dom/7) === c.nth)) return {cls:'closed', label:'문 닫음', note:'오늘은 정기휴무'};
